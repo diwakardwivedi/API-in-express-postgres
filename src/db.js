@@ -22,10 +22,10 @@ export const checkTables = async () => {
   
   const queryParent = `
     CREATE TABLE IF NOT EXISTS parent_user (
-      parent_id SERIAL PRIMARY KEY,
-      user_id INT REFERENCES users(user_id) ON DELETE CASCADE,
+      parent_id INT PRIMARY KEY REFERENCES users(user_id) ON DELETE CASCADE,
       parent_name VARCHAR(100)
-    );`;
+    );
+  `;
 
   await pool.query(queryUsers);
   await pool.query(queryParent);

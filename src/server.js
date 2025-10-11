@@ -1,8 +1,6 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import viewUser from './routes/viewUser.js';
-import addUser from './routes/addUser.js';
-import deleteUser from './routes/deleteUser.js';
 import { pool, checkTables } from './db.js';
 dotenv.config();
 
@@ -11,8 +9,6 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use('/v1/task/users', viewUser);
-app.use('/v1/task/users', addUser);
-app.use('/v1/task/users', deleteUser);
 
 // to close the server safely
 const shutdown = async (server) => {
